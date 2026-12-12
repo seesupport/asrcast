@@ -119,7 +119,7 @@ window.SITE_SETTINGS = {
   /* id يجب أن يطابق المفتاح في ملف المحتوى */
   lectures: [
     {
-      id: '2026-12-12-ليه-الكورة-في-مصر-شكاها-مختلف-عن-أوروبا',
+      id: 'why-football-in-egypt-has-a-different-character-than-in-europe',
       title: 'الكورة في مصر',
       icon: 'bi-person-badge-fill'
     }
@@ -144,11 +144,11 @@ window.SITE_SETTINGS = {
 
 /* ================== البيانات النهائية ================== */
 window.LECTURE_CONTENT = window.LECTURE_CONTENT || {};
-window.LECTURE_CONTENT['2026-12-12-ليه-الكورة-في-مصر-شكاها-مختلف-عن-أوروبا'] = {
+window.LECTURE_CONTENT['why-football-in-egypt-has-a-different-character-than-in-europe'] = {
   parts: [
     {
       id: 'part-1',
-      title: '  2026-12-12-ليه-الكورة-في-مصر-شكاها-مختلف-عن-أوروبا ',
+      title: 'why-football-in-egypt-has-a-different-character-than-in-europe',
       video: 'https://www.youtube.com/watch?v=lxqI-ogBAtk',
       summary: [ 'يناقش هذا الفيديو  الأسباب وراء شعور المشاهد باختلاف كبير في جودة البث بين مباريات الدوري المصري والدوري الإنجليزي الممتاز، مؤكداً أن الأمر لا يتعلق فقط بجودة الكاميرات، بل بـ "صناعة كاملة" لتقديم تجربة مشاهدة ممتعة.',
 
