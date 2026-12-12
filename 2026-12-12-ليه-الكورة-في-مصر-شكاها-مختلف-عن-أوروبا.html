@@ -70,9 +70,10 @@
   overflow-y: auto;
   overflow-x: hidden;
   padding: .5rem;
-  scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
+
 
   .tr-item{display:flex;gap:.7rem;padding:.55rem .9rem;border-radius:10px;cursor:pointer;border-right:3px solid transparent;transition:.15s;align-items:flex-start}
   .tr-item:hover{background:#f1f6ff}
@@ -680,32 +681,77 @@ function renderTranscript(part){
   });
   document.getElementById('trCount').textContent = (part.transcript || []).length;
 }
+let userScrollingTranscript = false;
+let transcriptScrollTimeout = null;
 
-  function updateActiveTranscript(t){ 
-    const cont = document.getElementById('transcript'); const items = cont.querySelectorAll('.tr-item');
+const transcriptBox = document.getElementById('transcript');
 
-if(!items.length) return;
+transcriptBox.addEventListener('wheel', pauseTranscriptAutoScroll);
+transcriptBox.addEventListener('touchmove', pauseTranscriptAutoScroll);
+transcriptBox.addEventListener('pointerdown', pauseTranscriptAutoScroll);
 
-let idx = -1;
+function pauseTranscriptAutoScroll(){
+  userScrollingTranscript = true;
 
-for(let i = 0; i < items.length; i++){ if(Number(items[i].dataset.t) <= t + 0.6){ idx = i; } else { break; } }
+  clearTimeout(transcriptScrollTimeout);
 
-items.forEach((el, i) => { el.classList.toggle('active', i === idx); });
+  transcriptScrollTimeout = setTimeout(() => {
+    userScrollingTranscript = false;
+  }, 10000);
+}
 
-if(idx < 0) return;
+  function updateActiveTranscript(t){
 
-const el = items[idx];
+  const cont = document.getElementById('transcript');
 
-const containerRect = cont.getBoundingClientRect(); const itemRect = el.getBoundingClientRect();
+  // عدم التدخل أثناء القراءة اليدوية
+  if(userScrollingTranscript) return;
 
-const targetPosition = cont.scrollTop + (itemRect.top - containerRect.top) - (cont.clientHeight / 3);
+  const items = cont.querySelectorAll('.tr-item');
 
-const maxScroll = cont.scrollHeight - cont.clientHeight;
+  if(!items.length) return;
 
-const newPosition = Math.max( 0, Math.min(targetPosition, maxScroll) );
+  let idx = -1;
 
-if(Math.abs(cont.scrollTop - newPosition) > 5){ cont.scrollTo({ top: newPosition, behavior: 'smooth' }); } 
+  for(let i = 0; i < items.length; i++){
+    if(Number(items[i].dataset.t) <= t + 0.6){
+      idx = i;
+    } else {
+      break;
+    }
   }
+
+  items.forEach((el, i) => {
+    el.classList.toggle('active', i === idx);
+  });
+
+  if(idx < 0) return;
+
+  const el = items[idx];
+
+  const containerRect = cont.getBoundingClientRect();
+  const itemRect = el.getBoundingClientRect();
+
+  const targetPosition =
+    cont.scrollTop +
+    (itemRect.top - containerRect.top) -
+    (cont.clientHeight / 3);
+
+  const maxScroll = cont.scrollHeight - cont.clientHeight;
+
+  const newPosition = Math.max(
+    0,
+    Math.min(targetPosition, maxScroll)
+  );
+
+  if(Math.abs(cont.scrollTop - newPosition) > 5){
+    cont.scrollTo({
+      top: newPosition,
+      behavior: 'smooth'
+    });
+  }
+}
+
   
 //function updateActiveTranscript(t){
 //  const cont = document.getElementById('transcript');
