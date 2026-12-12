@@ -148,7 +148,7 @@ window.LECTURE_CONTENT['why-football-in-egypt-has-a-different-character-than-in-
   parts: [
     {
       id: 'part-1',
-      title: 'why-football-in-egypt-has-a-different-character-than-in-europe',
+      title: 'الكورة في مصر',
       video: 'https://www.youtube.com/watch?v=lxqI-ogBAtk',
       summary: [ 'يناقش هذا الفيديو  الأسباب وراء شعور المشاهد باختلاف كبير في جودة البث بين مباريات الدوري المصري والدوري الإنجليزي الممتاز، مؤكداً أن الأمر لا يتعلق فقط بجودة الكاميرات، بل بـ "صناعة كاملة" لتقديم تجربة مشاهدة ممتعة.',
 
