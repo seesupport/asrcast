@@ -386,6 +386,23 @@ function parseTranscript(raw){
   }).filter(Boolean);
 }
 
+function parseTranscriptDur(raw){
+  return raw.trim().split('\n').map(line => {
+    line = line.trim();
+    if(!line) return null;
+    const m = line.match(/^(\d+):(\d{2})/);
+    if(!m) return null;
+    const t = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    let rest = line.slice(m[0].length);
+    rest = rest.replace(
+      /^[\d\s]*(?:(?:دقيقتان|دقيقة|دقائق|ثانيتان|ثانية|ثواني|ثوان)(?:\s*و[\d\s]*(?:دقيقتان|دقيقة|دقائق|ثانيتان|ثانية|ثواني|ثوان))?)?\s*/,
+      ''
+    );
+    return { t, text: rest.trim() };
+  }).filter(item => item && item.text);
+}
+
+
 /* ================== البيانات النهائية ================== */
 window.LECTURE_CONTENT = window.LECTURE_CONTENT || {};
 window.LECTURE_CONTENT['saad-ibn-abi-waqqas'] = {
@@ -404,7 +421,7 @@ window.LECTURE_CONTENT['saad-ibn-abi-waqqas'] = {
 '*   **نهاية العهد الإمبراطوري:** لم تكن وفاة راسبوتين كافية لإنقاذ العرش؛ حيث تزامنت مع ظروف صعبة مثل الحرب العالمية الأولى والثورة الروسية، مما أدى في النهاية إلى تنازل القيصر عن العرش وسقوط أسرة الرومانوف (40:07-41:28).',
 'يختتم أحمد الغندور الحلقة بالتأكيد على أن أسطورة راسبوتين صُنعت من مزيج من الحقيقة والشائعات، حيث استغل كل من مؤيديه وخصومه صورته لخدمة أهدافهم الخاصة، مما جعله كبش فداء مثالي لأزمات الإمبراطورية في ذلك الوقت (45:48-46:14).'
       ],
-      transcript: parseTranscript(RAW_P1)
+      transcript: parseTranscriptDur(RAW_P1)
       }
   ]
 };
