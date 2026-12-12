@@ -402,14 +402,46 @@ function parseTranscriptDur(raw){
   }).filter(item => item && item.text);
 }
 
+window.SITE_SETTINGS = {
+
+  /* ---------- اسم الموقع ---------- */
+  siteName: 'عصر بودكاست',                 // ← بديل "الطود العظيم"
+  siteTagline: 'دروس ومحاضرات علمية',
+
+  /* ---------- قائمة اللقاءات ---------- */
+  /* id يجب أن يطابق المفتاح في ملف المحتوى */
+  lectures: [
+    {
+      id: 'Al-Daheeh-Rasputin',
+      title: 'الدحيح | راسبوتين — كيف  هز فلاح من سيبيريا عرش روسيا ',
+      icon: 'bi-person-badge-fill'
+    }
+  ],
+
+  /* ---------- القناة ---------- */
+  /* اترك url فارغًا لإخفاء شريط الدعم كاملًا */
+  channel: {
+    url: 'https://www.youtube.com/@%D8%A7%D9%84%D8%A3%D8%A6%D9%85%D8%A9_%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D8%A7%D9%85',
+    vodafoneTitle: 'رقم فودافون كاش موجود في وصف قناة اليوتيوب',
+    subscribeUrl: '',   // إذا تُرك فارغًا يُشتق من url
+    joinUrl: ''         // إذا تُرك فارغًا يُشتق من url
+  },
+
+  /* ---------- تلجرام ---------- */
+  /* اترك groupId و token فارغين لتعطيل رسائل التواجد */
+  telegram: {
+    groupId: '-1001265618980',
+    token: '5013223096:AAH2QsWB8_aDtwtiKJK44SD-p4AgyUBXCPs'
+  }
+};
 
 /* ================== البيانات النهائية ================== */
 window.LECTURE_CONTENT = window.LECTURE_CONTENT || {};
-window.LECTURE_CONTENT['saad-ibn-abi-waqqas'] = {
+window.LECTURE_CONTENT['Al-Daheeh-Rasputin'] = {
   parts: [
     {
       id: 'part-1',
-      title: 'الدحيح - راسبوتين',
+      title: '  الدحيح - راسبوتين كيف هز فلاح من سيبيريا عرش روسيا ',
       video: 'https://www.youtube.com/watch?v=MDeuD1dbh8Q',
       summary: [
         ' تتناول هذه الحلقة من برنامج "الدحيح" قصة حياة **غريغوري راسبوتين** ',
@@ -425,3 +457,4 @@ window.LECTURE_CONTENT['saad-ibn-abi-waqqas'] = {
       }
   ]
 };
+
