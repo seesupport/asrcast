@@ -1,3 +1,4 @@
+[2026-12-13-tool-js](./2026-12-13-tool-js.html)
 [2026-11-22-template](./2026-11-22-template.html)
 
 
