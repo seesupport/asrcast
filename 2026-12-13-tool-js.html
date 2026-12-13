@@ -1,455 +1,156 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>عصر بودكاست | أدوات إنشاء الملفات</title>
+<html lang="ar" dir="rtl"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>عصر بودكاست | أدوات إنشاء الملفات</title>
 
-<style>
+<style> @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap'); :root { --bg:#071426; --panel:#0d2039; --panel2:#102944; --blue:#1685ff; --blue2:#00b7ff; --text:#edf5ff; --muted:#91a9c5; --border:rgba(255,255,255,.09); } * {box-sizing:border-box} body { margin:0; font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); } header { padding:22px 5%; background:rgba(13,32,57,.9); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:15px; } .logo {font-size:23px;font-weight:800} .logo span {color:var(--blue2)} .header-badge { background:rgba(22,133,255,.15); color:#69baff; padding:7px 15px; border-radius:30px; font-size:12px; } .container { width:92%; max-width:1250px; margin:35px auto; } .welcome {margin-bottom:30px} .welcome h1 {font-size:28px;margin-bottom:5px} .welcome p {color:var(--muted)} .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; } .card { background:linear-gradient(145deg,var(--panel),var(--panel2)); border:1px solid var(--border); border-radius:16px; padding:23px; } .card.full {grid-column:1/-1} .card h2 { font-size:18px; margin-top:0; margin-bottom:20px; } .card h2 span { color:var(--blue2); margin-left:8px; } label { display:block; color:#c7d9ed; font-size:13px; margin-bottom:7px; } input,textarea { width:100%; background:#071a30; border:1px solid var(--border); border-radius:9px; padding:12px; color:white; font-family:inherit; font-size:13px; outline:none; margin-bottom:15px; transition:.2s; } input:focus,textarea:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(22,133,255,.1); } textarea { min-height:150px; resize:vertical; line-height:1.9; } textarea.code { direction:ltr; text-align:left; font-family:monospace; min-height:400px; white-space:pre; } .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .buttons { display:flex; gap:10px; flex-wrap:wrap; margin-top:15px; } button { border:none; border-radius:9px; padding:11px 19px; font-family:inherit; font-weight:700; cursor:pointer; transition:.2s; } button:hover { transform:translateY(-2px); filter:brightness(1.15); } .primary { background:linear-gradient(120deg,#0877f9,#00b7ff); color:white; } .secondary { background:#1a3655; color:white; border:1px solid var(--border); } .success {background:#087d63;color:white} .danger {background:#8d2940;color:white} .stats { display:flex; gap:15px; flex-wrap:wrap; margin-top:10px; } .stat { background:#071a30; padding:12px 18px; border-radius:10px; color:var(--muted); font-size:12px; } .stat strong { display:block; font-size:19px; color:white; } .part-card { background:#071a30; border:1px solid var(--border); border-radius:13px; padding:20px; margin-bottom:18px; } .part-header { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:15px; } .part-header h3 { margin:0; font-size:16px; color:var(--blue2); } .part-header button { padding:7px 13px; font-size:12px; } .part-number { color:var(--muted); font-size:12px; } .empty-note { color:var(--muted); font-size:12px; margin-top:10px; } footer { text-align:center; color:var(--muted); padding:30px; font-size:12px; } @media(max-width:750px) { .grid {grid-template-columns:1fr} .card.full {grid-column:auto} .row {grid-template-columns:1fr;gap:0} .welcome h1 {font-size:22px} } </style>
 
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
-
-:root {
-    --bg: #071426;
-    --panel: #0d2039;
-    --panel2: #102944;
-    --blue: #1685ff;
-    --blue2: #00b7ff;
-    --text: #edf5ff;
-    --muted: #91a9c5;
-    --border: rgba(255,255,255,.09);
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: 'Cairo', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-}
-
-header {
-    padding: 22px 5%;
-    background: rgba(13,32,57,.9);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: 800;
-}
-
-.logo span {
-    color: var(--blue2);
-}
-
-.header-badge {
-    background: rgba(22,133,255,.15);
-    color: #69baff;
-    padding: 7px 15px;
-    border-radius: 30px;
-    font-size: 12px;
-}
-
-.container {
-    width: 92%;
-    max-width: 1250px;
-    margin: 35px auto;
-}
-
-.welcome {
-    margin-bottom: 30px;
-}
-
-.welcome h1 {
-    font-size: 28px;
-    margin-bottom: 5px;
-}
-
-.welcome p {
-    color: var(--muted);
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 20px;
-}
-
-.card {
-    background: linear-gradient(145deg,var(--panel),var(--panel2));
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 23px;
-}
-
-.card.full {
-    grid-column: 1/-1;
-}
-
-.card h2 {
-    font-size: 18px;
-    margin-top: 0;
-    margin-bottom: 20px;
-}
-
-.card h2 span {
-    color: var(--blue2);
-    margin-left: 8px;
-}
-
-label {
-    display: block;
-    color: #c7d9ed;
-    font-size: 13px;
-    margin-bottom: 7px;
-}
-
-input, textarea {
-    width: 100%;
-    background: #071a30;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 12px;
-    color: white;
-    font-family: inherit;
-    font-size: 13px;
-    outline: none;
-    margin-bottom: 15px;
-    transition: .2s;
-}
-
-input:focus, textarea:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(22,133,255,.1);
-}
-
-textarea {
-    min-height: 180px;
-    resize: vertical;
-    line-height: 1.9;
-}
-
-textarea.code {
-    direction: ltr;
-    text-align: left;
-    font-family: monospace;
-    min-height: 400px;
-    white-space: pre;
-}
-
-.row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.buttons {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 15px;
-}
-
-button {
-    border: none;
-    border-radius: 9px;
-    padding: 11px 19px;
-    font-family: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .2s;
-}
-
-button:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.15);
-}
-
-.primary {
-    background: linear-gradient(120deg,#0877f9,#00b7ff);
-    color: white;
-}
-
-.secondary {
-    background: #1a3655;
-    color: white;
-    border: 1px solid var(--border);
-}
-
-.success {
-    background: #087d63;
-    color: white;
-}
-
-.danger {
-    background: #8d2940;
-    color: white;
-}
-
-.stats {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-top: 10px;
-}
-
-.stat {
-    background: #071a30;
-    padding: 12px 18px;
-    border-radius: 10px;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.stat strong {
-    display: block;
-    font-size: 19px;
-    color: white;
-}
-
-footer {
-    text-align: center;
-    color: var(--muted);
-    padding: 30px;
-    font-size: 12px;
-}
-
-@media(max-width:750px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .card.full {
-        grid-column: auto;
-    }
-
-    .row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .welcome h1 {
-        font-size: 22px;
-    }
-}
-
-</style>
 </head>
 
 <body>
 
-<header>
-
-    <div class="logo">
-        عصر <span>بودكاست</span>
-    </div>
-
-    <div class="header-badge">
-        TOOLS & CODE GENERATOR
-    </div>
-
-</header>
-
+<header> <div class="logo">عصر <span>بودكاست</span></div> <div class="header-badge">TOOLS & CODE GENERATOR</div> </header>
 
 <div class="container">
 
-    <div class="welcome">
+<div class="welcome">
+    <h1>لوحة إنشاء ملفات الموقع</h1>
+    <p>أنشئ ملفات اللقاءات، وأضف أجزاء متعددة، وصدّر الأكواد بسهولة.</p>
+</div>
 
-        <h1>لوحة إنشاء ملفات الموقع</h1>
+<div class="grid">
 
-        <p>
-            أنشئ ملفات اللقاءات، وعدّل محتواها،
-            وصدّر الأكواد بسهولة.
+    <!-- إعدادات الموقع -->
+
+    <div class="card">
+        <h2><span>01</span> إعدادات الموقع</h2>
+
+        <label>اسم الموقع</label>
+        <input id="siteName" value="عصر بودكاست"
+        data-default="عصر بودكاست">
+
+        <label>وصف الموقع</label>
+        <input id="tagline" value="دروس ومحاضرات علمية"
+        data-default="دروس ومحاضرات علمية">
+
+        <label>معرف اللقاء ID</label>
+        <input id="lectureId" value="Al-Daheeh-Rasputin"
+        data-default="Al-Daheeh-Rasputin">
+
+        <label>عنوان اللقاء</label>
+        <input id="lectureTitle" value="الدحيح | راسبوتين"
+        data-default="الدحيح | راسبوتين">
+
+        <label>أيقونة اللقاء</label>
+        <input id="lectureIcon" value="bi-person-badge-fill"
+        data-default="bi-person-badge-fill">
+    </div>
+
+    <!-- إعدادات القناة -->
+
+    <div class="card">
+        <h2><span>02</span> إعدادات القناة</h2>
+
+        <label>رابط القناة</label>
+        <input id="channelUrl" placeholder="https://youtube.com/@channel" data-default="https://youtube.com/@الأئمة_الأعلام">
+
+        <label>رابط الاشتراك</label>
+        <input id="subscribeUrl">
+
+        <label>رابط الانضمام</label>
+        <input id="joinUrl">
+
+        <label>رسالة الدعم</label>
+        <input id="supportText" placeholder="رسالة الدعم">
+    </div>
+
+    <!-- الأجزاء -->
+
+    <div class="card full">
+
+        <h2><span>03</span> أجزاء اللقاء PARTS</h2>
+
+        <p class="empty-note">
+            يمكنك إضافة أي عدد من الأجزاء، ولكل جزء بيانات ونص خام وملخص مستقل.
         </p>
+
+        <div id="partsContainer"></div>
+
+        <div class="buttons">
+            <button class="primary" onclick="addPart()">
+                ➕ إضافة جزء جديد
+            </button>
+        </div>
 
     </div>
 
+    <!-- معاينة النص الخام -->
 
-    <div class="grid">
+    <div class="card full">
 
-        <!-- إعدادات الموقع -->
+        <h2><span>04</span> إحصائيات النصوص الخام</h2>
 
-        <div class="card">
+        <div class="stats">
 
-            <h2><span>01</span> إعدادات الموقع</h2>
+            <div class="stat">
+                عدد الأجزاء
+                <strong id="partsCount">0</strong>
+            </div>
 
-            <label>اسم الموقع</label>
+            <div class="stat">
+                عدد الأحرف
+                <strong id="chars">0</strong>
+            </div>
 
-            <input id="siteName" value="عصر بودكاست">
+            <div class="stat">
+                عدد الكلمات
+                <strong id="words">0</strong>
+            </div>
 
-            <label>وصف الموقع</label>
-
-            <input id="tagline" value="دروس ومحاضرات علمية">
-
-            <label>معرف اللقاء ID</label>
-
-            <input id="lectureId" value="Al-Daheeh-Rasputin">
-
-            <label>عنوان اللقاء</label>
-
-            <input id="lectureTitle"
-            value="الدحيح | راسبوتين">
-
-            <label>أيقونة اللقاء</label>
-
-            <input id="lectureIcon"
-            value="bi-person-badge-fill">
-
-        </div>
-
-
-        <!-- إعدادات القناة -->
-
-        <div class="card">
-
-            <h2><span>02</span> إعدادات القناة</h2>
-
-            <label>رابط القناة</label>
-
-            <input id="channelUrl" placeholder="https://youtube.com/@channel">
-
-            <label>رابط الاشتراك</label>
-
-            <input id="subscribeUrl">
-
-            <label>رابط الانضمام</label>
-
-            <input id="joinUrl">
-
-            <label>رسالة الدعم</label>
-
-            <input id="supportText"
-            placeholder="رسالة الدعم">
-
-        </div>
-
-
-        <!-- بيانات الفيديو -->
-
-        <div class="card">
-
-            <h2><span>03</span> بيانات اللقاء</h2>
-
-            <label>عنوان الجزء الأول</label>
-
-            <input id="partTitle"
-            value="الدحيح - راسبوتين">
-
-            <label>رابط الفيديو</label>
-
-            <input id="videoUrl"
-            placeholder="https://www.youtube.com/watch?v=...">
-
-        </div>
-
-
-        <!-- الملخص -->
-
-        <div class="card">
-
-            <h2><span>04</span> ملخص اللقاء</h2>
-
-            <label>
-                كل سطر يمثل فقرة مستقلة
-            </label>
-
-            <textarea id="summary"
-            placeholder="اكتب ملخص اللقاء هنا..."></textarea>
-
-        </div>
-
-
-        <!-- النص الخام -->
-
-        <div class="card full">
-
-            <h2><span>05</span> النص الخام RAW CONTENT</h2>
-
-            <label>
-                الصق التفريغ النصي هنا
-            </label>
-
-            <textarea id="rawText"
-            style="min-height:350px;direction:rtl"
-            placeholder="0:00 بداية اللقاء...
-1:20 النص هنا...
-2:30 النص هنا..."></textarea>
-
-            <div class="stats">
-
-                <div class="stat">
-                    عدد الأحرف
-                    <strong id="chars">0</strong>
-                </div>
-
-                <div class="stat">
-                    عدد الكلمات
-                    <strong id="words">0</strong>
-                </div>
-
-                <div class="stat">
-                    عدد الأسطر
-                    <strong id="lines">0</strong>
-                </div>
-
+            <div class="stat">
+                عدد الأسطر
+                <strong id="lines">0</strong>
             </div>
 
         </div>
 
+    </div>
 
-        <!-- مولد الأكواد -->
+    <!-- مولد الأكواد -->
 
-        <div class="card full">
+    <div class="card full">
 
-            <h2><span>06</span> معاينة الكود النهائي</h2>
+        <h2><span>05</span> معاينة الكود النهائي</h2>
 
-            <label>
-                يمكنك تعديل الكود الناتج يدويًا قبل التنزيل
-            </label>
+        <label>
+            يمكنك تعديل الكود الناتج يدوياً قبل التنزيل
+        </label>
 
-            <textarea id="output"
-            class="code"
-            spellcheck="false"
-            placeholder="الكود النهائي سيظهر هنا..."></textarea>
+        <textarea id="output"
+        class="code"
+        spellcheck="false"
+        placeholder="الكود النهائي سيظهر هنا..."></textarea>
 
-            <div class="buttons">
+        <div class="buttons">
 
-                <button class="primary"
-                onclick="generateCode()">
-                    ⚡ إنشاء الكود
-                </button>
+            <button class="primary" onclick="generateCode()">
+                ⚡ إنشاء الكود
+            </button>
 
-                <button class="success"
-                onclick="copyCode()">
-                    📋 نسخ الكود
-                </button>
+            <button class="success" onclick="copyCode()">
+                📋 نسخ الكود
+            </button>
 
-                <button class="primary"
-                onclick="downloadCode()">
-                    📥 تنزيل ملف JS
-                </button>
+            <button class="primary" onclick="downloadCode()">
+                📥 تنزيل ملف JS
+            </button>
 
-                <button class="secondary"
-                onclick="saveData()">
-                    💾 حفظ البيانات
-                </button>
+            <button class="secondary" onclick="saveData()">
+                💾 حفظ البيانات
+            </button>
 
-                <button class="danger"
-                onclick="clearData()">
-                    🗑️ مسح الكل
-                </button>
-
-            </div>
+            <button class="danger" onclick="clearData()">
+                🗑️ مسح الكل
+            </button>
 
         </div>
 
@@ -458,328 +159,10 @@ footer {
 </div>
 
 
-<footer>
-    عصر بودكاست © 2026 — جميع الحقوق محفوظة
-</footer>
+</div>
 
+<footer> عصر بودكاست © 2026 — جميع الحقوق محفوظة </footer>
 
-<script>
+<script> // ======================================== // العناصر الأساسية // ======================================== const rawText = document.getElementById('partsContainer'); let partCounter = 0; // ======================================== // الحصول على القيمة الافتراضية // ======================================== function getValue(id) { const element = document.getElementById(id); if(!element) return ''; const value = element.value.trim(); // إذا كان الحقل فارغاً وله قيمة افتراضية if(value === '' && element.dataset.default !== undefined) { return element.dataset.default; } // الحقول الاختيارية تظل فارغة return element.value; } // ======================================== // إضافة جزء جديد // ======================================== function addPart(data = {}) { partCounter++; const number = partCounter; const id = data.id || `part-${number}`; const title = data.title ?? ( number === 1 ? 'الدحيح - راسبوتين' : '' ); const video = data.video ?? ''; const summary = Array.isArray(data.summary) ? data.summary.join('\n') : (data.summary || ''); const raw = data.raw ?? ''; const card = document.createElement('div'); card.className = 'part-card'; card.dataset.partId = number; card.innerHTML = ` <div class="part-header"> <h3> <span class="part-number">PART ${number}</span> — الجزء ${number} </h3> <button class="danger" type="button" onclick="removePart(${number})"> حذف الجزء ✕ </button> </div> <label>معرف الجزء ID</label> <input class="part-id" value="${escapeHTML(id)}" placeholder="part-${number}"> <label>عنوان الجزء</label> <input class="part-title" value="${escapeHTML(title)}" placeholder="عنوان الجزء"> <label>رابط الفيديو</label> <input class="part-video" value="${escapeHTML(video)}" placeholder="https://www.youtube.com/watch?v=..."> <label>ملخص الجزء - كل سطر فقرة مستقلة</label> <textarea class="part-summary" placeholder="اكتب ملخص الجزء هنا...">${escapeHTML(summary)}</textarea> <label>النص الخام RAW CONTENT</label> <textarea class="part-raw" style="min-height:220px;direction:rtl" placeholder="0:00 بداية الجزء...&#10;1:20 النص هنا...">${escapeHTML(raw)}</textarea> `; rawText.appendChild(card); updateStats(); } // ======================================== // منع مشاكل HTML عند إدخال النصوص // ======================================== function escapeHTML(value) { return String(value ?? '') .replace(/&/g, '&amp;') .replace(/</g, '&lt;') .replace(/>/g, '&gt;') .replace(/"/g, '&quot;') .replace(/'/g, '&#039;'); } // ======================================== // حذف جزء // ======================================== function removePart(number) { const cards = document.querySelectorAll('.part-card'); if(cards.length <= 1) { alert('يجب الاحتفاظ بجزء واحد على الأقل.'); return; } const card = document.querySelector( `.part-card[data-part-id="${number}"]` ); if(card) { card.remove(); } updatePartNumbers(); updateStats(); } // ======================================== // تحديث أرقام الأجزاء // ======================================== function updatePartNumbers() { document.querySelectorAll('.part-card').forEach((card,index) => { const title = card.querySelector('.part-header h3'); title.innerHTML = ` <span class="part-number">PART ${index+1}</span> — الجزء ${index+1} `; }); } // ======================================== // قراءة جميع الأجزاء // ======================================== function getParts() { return Array.from( document.querySelectorAll('.part-card') ).map((card,index) => { const summary = card.querySelector('.part-summary').value .split('\n') .map(x => x.trim()) .filter(Boolean); return { id: card.querySelector('.part-id').value.trim() || `part-${index+1}`, title: card.querySelector('.part-title').value, video: card.querySelector('.part-video').value, summary: summary, raw: card.querySelector('.part-raw').value }; }); } // ======================================== // إحصائيات النصوص // ======================================== function updateStats() { const parts = getParts(); const text = parts.map(p => p.raw).join('\n'); document.getElementById('partsCount').textContent = parts.length; document.getElementById('chars').textContent = text.length; document.getElementById('words').textContent = text.trim() ? text.trim().split(/\s+/).length : 0; document.getElementById('lines').textContent = text ? text.split('\n').length : 0; } // تحديث الإحصائيات عند الكتابة document.addEventListener('input',function(e) { if(e.target.classList.contains('part-raw')) { updateStats(); } }); // ======================================== // إنشاء الكود النهائي // ======================================== function generateCode() { const siteName = getValue('siteName'); const tagline = getValue('tagline'); const lectureId = getValue('lectureId'); const lectureTitle = getValue('lectureTitle'); const lectureIcon = getValue('lectureIcon'); const channelUrl = getValue('channelUrl'); const subscribeUrl = getValue('subscribeUrl'); const joinUrl = getValue('joinUrl'); const supportText = getValue('supportText'); const parts = getParts(); if(!lectureId) { alert('يرجى إدخال معرف اللقاء ID'); return; } // إنشاء متغير RAW لكل جزء let rawVariables = ''; let partsCode = ''; parts.forEach((part,index) => { const rawName = `RAW_P${index+1}`; rawVariables += ` const ${rawName} = ${JSON.stringify(part.raw)}; `; const summaryCode = JSON.stringify(part.summary,null,4); partsCode += ` { id: ${JSON.stringify(part.id)}, title: ${JSON.stringify(part.title)}, video: ${JSON.stringify(part.video)}, summary: ${summaryCode}, transcript: parseTranscriptDur(${rawName}) }${index < parts.length-1 ? ',' : ''} `; }); // الكود الناتج const code = `/* ================================================== عصر بودكاست - ملف محتوى اللقاء Generated Content ================================================== */ // ================= RAW CONTENT ================= // يمكن أن تكون النصوص الخام فارغة ${rawVariables} // ================= PARSER ================= function parseTranscriptDur(raw) { if(typeof raw !== 'string' || !raw.trim()) { return []; } return raw.trim().split('\\n').map(line => { line = line.trim(); if(!line) return null; const m = line.match(/^(\\d+):(\\d{2})/); if(!m) return null; const t = parseInt(m[1],10)*60 + parseInt(m[2],10); let rest = line.slice(m[0].length); rest = rest.replace( /^[\\d\\s]*(?:(?:دقيقتان|دقيقة|دقائق|ثانيتان|ثانية|ثواني|ثوان)(?:\\s*و[\\d\\s]*(?:دقيقتان|دقيقة|دقائق|ثانيتان|ثانية|ثواني|ثوان))?)?\\s*/, '' ); return { t, text: rest.trim() }; }).filter(item => item && item.text); } // ================= SITE SETTINGS ================= window.SITE_SETTINGS = { siteName: ${JSON.stringify(siteName)}, siteTagline: ${JSON.stringify(tagline)}, lectures: [ { id: ${JSON.stringify(lectureId)}, title: ${JSON.stringify(lectureTitle)}, icon: ${JSON.stringify(lectureIcon)} } ], channel: { url: ${JSON.stringify(channelUrl)}, vodafoneTitle: ${JSON.stringify(supportText)}, subscribeUrl: ${JSON.stringify(subscribeUrl)}, joinUrl: ${JSON.stringify(joinUrl)} }, telegram: { groupId: '', token: '' } }; // ================= LECTURE CONTENT ================= window.LECTURE_CONTENT = window.LECTURE_CONTENT || {}; window.LECTURE_CONTENT[${JSON.stringify(lectureId)}] = { parts: [ ${partsCode} ] }; `; document.getElementById('output').value = code; alert('تم إنشاء الكود بنجاح ✓'); } // ======================================== // نسخ الكود // ======================================== async function copyCode() { const code = document.getElementById('output').value; if(!code) { alert('أنشئ الكود أولاً'); return; } try { await navigator.clipboard.writeText(code); alert('تم نسخ الكود بنجاح ✓'); } catch(e) { const output = document.getElementById('output'); output.select(); document.execCommand('copy'); alert('تم النسخ ✓'); } } // ======================================== // تنزيل الملف // ======================================== function downloadCode() { const code = document.getElementById('output').value; if(!code) { alert('أنشئ الكود أولاً'); return; } const blob = new Blob( [code], {type:'text/javascript;charset=utf-8'} ); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'lecture-content.js'; a.click(); setTimeout(() => URL.revokeObjectURL(url),1000); } // ======================================== // حفظ البيانات محلياً // ======================================== function saveData() { const fields = document.querySelectorAll( 'input:not(.part-id):not(.part-title):not(.part-video), textarea#output' ); const data = {}; fields.forEach(field => { data[field.id] = field.value; }); data.parts = getParts(); localStorage.setItem( 'asrPodcastData', JSON.stringify(data) ); alert('تم حفظ البيانات وجميع الأجزاء بنجاح ✓'); } // ======================================== // استرجاع البيانات // ======================================== function loadData() { const saved = localStorage.getItem('asrPodcastData'); if(!saved) { addPart(); return; } try { const data = JSON.parse(saved); Object.keys(data).forEach(id => { if(id === 'parts') return; const element = document.getElementById(id); if(element) { element.value = data[id]; } }); rawText.innerHTML = ''; partCounter = 0; if(Array.isArray(data.parts) && data.parts.length) { data.parts.forEach(part => { addPart(part); }); } else { addPart(); } updateStats(); } catch(e) { console.error('خطأ في استرجاع البيانات:',e); addPart(); } } // ======================================== // مسح البيانات // ======================================== function clearData() { if(!confirm('هل تريد مسح جميع البيانات؟')) return; localStorage.removeItem('asrPodcastData'); location.reload(); } // ======================================== // تشغيل البرنامج // ======================================== loadData(); </script>
 
-// ==========================
-// إحصائيات النص
-// ==========================
-
-const rawText = document.getElementById('rawText');
-
-rawText.addEventListener('input', updateStats);
-
-function updateStats(){
-
-    const text = rawText.value;
-
-    document.getElementById('chars').textContent =
-    text.length;
-
-    document.getElementById('words').textContent =
-    text.trim() ? text.trim().split(/\s+/).length : 0;
-
-    document.getElementById('lines').textContent =
-    text ? text.split('\n').length : 0;
-
-}
-
-
-// ==========================
-// إنشاء الكود
-// ==========================
-
-function generateCode(){
-
-    const siteName = document.getElementById('siteName').value;
-
-    const tagline = document.getElementById('tagline').value;
-
-    const lectureId = document.getElementById('lectureId').value;
-
-    const lectureTitle = document.getElementById('lectureTitle').value;
-
-    const lectureIcon = document.getElementById('lectureIcon').value;
-
-    const channelUrl = document.getElementById('channelUrl').value;
-
-    const subscribeUrl = document.getElementById('subscribeUrl').value;
-
-    const joinUrl = document.getElementById('joinUrl').value;
-
-    const supportText = document.getElementById('supportText').value;
-
-    const partTitle = document.getElementById('partTitle').value;
-
-    const videoUrl = document.getElementById('videoUrl').value;
-
-    const raw = rawText.value;
-
-    const summary = document.getElementById('summary').value
-        .split('\n')
-        .filter(x => x.trim())
-        .map(x => x.trim());
-
-    const code = `/* ==================================================
-   عصر بودكاست - ملف محتوى اللقاء
-   ================================================== */
-
-// ================= RAW CONTENT =================
-
-const RAW_P1 = ${JSON.stringify(raw)};
-
-
-// ================= PARSER =================
-
-function parseTranscriptDur(raw){
-
-    return raw.trim().split('\\n').map(line => {
-
-        line = line.trim();
-
-        if(!line) return null;
-
-        const m = line.match(/^(\\d+):(\\d{2})/);
-
-        if(!m) return null;
-
-        const t = parseInt(m[1],10)*60
-                + parseInt(m[2],10);
-
-        let rest = line.slice(m[0].length);
-
-        rest = rest.replace(
-            /^[\\d\\s]*(?:(?:دقيقتان|دقيقة|دقائق|ثانيتان|ثانية|ثواني|ثوان)(?:\\s*و[\\d\\s]*(?:دقيقتان|دقيقة|دقائق|ثانيتان|ثانية|ثواني|ثوان))?)?\\s*/,
-            ''
-        );
-
-        return {
-            t,
-            text: rest.trim()
-        };
-
-    }).filter(item => item && item.text);
-
-}
-
-
-// ================= SITE SETTINGS =================
-
-window.SITE_SETTINGS = {
-
-    siteName: ${JSON.stringify(siteName)},
-
-    siteTagline: ${JSON.stringify(tagline)},
-
-    lectures: [
-
-        {
-            id: ${JSON.stringify(lectureId)},
-            title: ${JSON.stringify(lectureTitle)},
-            icon: ${JSON.stringify(lectureIcon)}
-        }
-
-    ],
-
-    channel: {
-
-        url: ${JSON.stringify(channelUrl)},
-
-        vodafoneTitle: ${JSON.stringify(supportText)},
-
-        subscribeUrl: ${JSON.stringify(subscribeUrl)},
-
-        joinUrl: ${JSON.stringify(joinUrl)}
-
-    },
-
-    telegram: {
-        groupId: '',
-        token: ''
-    }
-
-};
-
-
-// ================= LECTURE CONTENT =================
-
-window.LECTURE_CONTENT =
-window.LECTURE_CONTENT || {};
-
-window.LECTURE_CONTENT[${JSON.stringify(lectureId)}] = {
-
-    parts: [
-
-        {
-
-            id: 'part-1',
-
-            title: ${JSON.stringify(partTitle)},
-
-            video: ${JSON.stringify(videoUrl)},
-
-            summary: ${JSON.stringify(summary, null, 4)},
-
-            transcript: parseTranscriptDur(RAW_P1)
-
-        }
-
-    ]
-
-};
-`;
-
-    document.getElementById('output').value = code;
-
-    alert('تم إنشاء الكود بنجاح ✓');
-
-}
-
-
-// ==========================
-// نسخ الكود
-// ==========================
-
-async function copyCode(){
-
-    const code = document.getElementById('output').value;
-
-    if(!code){
-        alert('أنشئ الكود أولاً');
-        return;
-    }
-
-    try {
-
-        await navigator.clipboard.writeText(code);
-
-        alert('تم نسخ الكود بنجاح ✓');
-
-    } catch(e) {
-
-        const output = document.getElementById('output');
-
-        output.select();
-
-        document.execCommand('copy');
-
-        alert('تم النسخ');
-
-    }
-
-}
-
-
-// ==========================
-// تنزيل الملف
-// ==========================
-
-function downloadCode(){
-
-    const code = document.getElementById('output').value;
-
-    if(!code){
-        alert('أنشئ الكود أولاً');
-        return;
-    }
-
-    const blob = new Blob(
-        [code],
-        {type:'text/javascript;charset=utf-8'}
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const a = document.createElement('a');
-
-    a.href = url;
-
-    a.download = 'lecture-content.js';
-
-    a.click();
-
-    URL.revokeObjectURL(url);
-
-}
-
-
-// ==========================
-// حفظ البيانات محلياً
-// ==========================
-
-function saveData(){
-
-    const fields = document.querySelectorAll(
-        'input, textarea'
-    );
-
-    const data = {};
-
-    fields.forEach(field => {
-        data[field.id] = field.value;
-    });
-
-    localStorage.setItem(
-        'asrPodcastData',
-        JSON.stringify(data)
-    );
-
-    alert('تم حفظ البيانات بنجاح ✓');
-
-}
-
-
-// ==========================
-// استرجاع البيانات
-// ==========================
-
-function loadData(){
-
-    const saved = localStorage.getItem(
-        'asrPodcastData'
-    );
-
-    if(!saved) return;
-
-    const data = JSON.parse(saved);
-
-    Object.keys(data).forEach(id => {
-
-        const element = document.getElementById(id);
-
-        if(element){
-            element.value = data[id];
-        }
-
-    });
-
-    updateStats();
-
-}
-
-
-// ==========================
-// مسح البيانات
-// ==========================
-
-function clearData(){
-
-    if(!confirm('هل تريد مسح جميع البيانات؟')) return;
-
-    localStorage.removeItem('asrPodcastData');
-
-    location.reload();
-
-}
-
-
-loadData();
-
-</script>
-
-</body>
-</html>
+</body> </html>
