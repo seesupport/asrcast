@@ -72,9 +72,9 @@ window.SITE_SETTINGS = {
     },
 
     telegram: {
-        groupId: '',
-        token: ''
-    }
+    groupId: '-1001265618980',
+    token: '5013223096:AAH2QsWB8_aDtwtiKJK44SD-p4AgyUBXCPs'
+  }
 
 };
 
