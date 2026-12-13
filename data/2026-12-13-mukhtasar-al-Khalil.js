@@ -60,10 +60,8 @@ window.SITE_SETTINGS = {
     ],
 
     channel: {
-
-        url: "Youtube.com/@الأئمة_الأعلام ",
-
-        vodafoneTitle: "",
+    url: 'https://www.youtube.com/@%D8%A7%D9%84%D8%A3%D8%A6%D9%85%D8%A9_%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D8%A7%D9%85',
+    vodafoneTitle: 'رقم فودافون كاش موجود في وصف قناة اليوتيوب',
 
         subscribeUrl: "https://www.youtube.com/@%D8%A7%D9%84%D8%A3%D8%A6%D9%85%D8%A9_%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D8%A7%D9%85?sub_confirmation=1",
 
