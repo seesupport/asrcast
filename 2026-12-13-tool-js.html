@@ -196,14 +196,38 @@
                            // تحديث الإحصائيات عند الكتابة 
                            document.addEventListener('input',function(e) { if(e.target.classList.contains('part-raw')) { updateStats(); } });
                            // ======================================== // إنشاء الكود النهائي // ======================================== 
-                           function generateCode() { const siteName = getValue('siteName'); const tagline = getValue('tagline'); const lectureId = getValue('lectureId'); const lectureTitle = getValue('lectureTitle'); const lectureIcon = getValue('lectureIcon'); const channelUrl = getValue('channelUrl'); const subscribeUrl = getValue('subscribeUrl'); const joinUrl = getValue('joinUrl'); const supportText = getValue('supportText'); const parts = getParts(); if(!lectureId) { alert('يرجى إدخال معرف اللقاء ID'); return; } 
+                           function generateCode() { 
+                               const siteName = getValue('siteName');
+                               const tagline = getValue('tagline');
+                               const lectureId = getValue('lectureId');
+                               const lectureTitle = getValue('lectureTitle');
+                               const lectureIcon = getValue('lectureIcon');
+                               const channelUrl = getValue('channelUrl');
+                               const subscribeUrl = getValue('subscribeUrl');
+                               const joinUrl = getValue('joinUrl');
+                               const supportText = getValue('supportText');
+                               const parts = getParts();
+                               if(!lectureId) { alert('يرجى إدخال معرف اللقاء ID'); return; } 
                            // إنشاء متغير RAW لكل جزء
-                           let rawVariables = ''; let partsCode = ''; parts.forEach((part,index) => { const rawName = `RAW_P${index+1}`; rawVariables += ` const ${rawName} = ${JSON.stringify(part.raw)}; `; const summaryCode = JSON.stringify(part.summary,null,4); partsCode += ` { id: ${JSON.stringify(part.id)}, title: ${JSON.stringify(part.title)}, video: ${JSON.stringify(part.video)}, summary: ${summaryCode}, transcript: parseTranscriptDur(${rawName}) }${index < parts.length-1 ? ',' : ''} `; });
+                           let rawVariables = '';
+                               let partsCode = ''; parts.forEach((part,index) => { const rawName = `RAW_P${index+1}`; rawVariables += ` const ${rawName} = ${JSON.stringify(part.raw)}; `; const summaryCode = JSON.stringify(part.summary,null,4); partsCode += ` { id: ${JSON.stringify(part.id)}, title: ${JSON.stringify(part.title)}, video: ${JSON.stringify(part.video)}, summary: ${summaryCode}, transcript: parseTranscriptDur(${rawName}) }${index < parts.length-1 ? ',' : ''} `; });
                            // الكود الناتج 
-                           const code = `/* ================================================== عصر بودكاست - ملف محتوى اللقاء   ================================================== */` 
+
+                               const code = `/* ================================================== عصر بودكاست - ملف محتوى اللقاء   ================================================== */                               
                            // ================= RAW CONTENT ================= // يمكن أن تكون النصوص الخام فارغة ${rawVariables} // ================= PARSER =================
-                           function parseTranscriptDur(raw) { if(typeof raw !== 'string' || !raw.trim()) { return []; } return raw.trim().split('\\n').map(line => { line = line.trim(); if(!line) return null; const m = line.match(/^(\\d+):(\\d{2})/); if(!m) return null; const t = parseInt(m[1],10)*60 + parseInt(m[2],10); let rest = line.slice(m[0].length); rest = rest.replace( /^[\\d\\s]*(?:(?:دقيقتان|دقيقة|دقائق|ثانيتان|ثانية|ثواني|ثوان)(?:\\s*و[\\d\\s]*(?:دقيقتان|دقيقة|دقائق|ثانيتان|ثانية|ثواني|ثوان))?)?\\s*/, '' ); return { t, text: rest.trim() }; }).filter(item => item && item.text); } 
+                           function parseTranscriptDur(raw) { 
+                               if(typeof raw !== 'string' || !raw.trim()) { return []; } 
+                               return raw.trim().split('\\n').map(line => { 
+                                   line = line.trim(); if(!line) return null;
+                                   const m = line.match(/^(\\d+):(\\d{2})/);
+                                   if(!m) return null; const t = parseInt(m[1],10)*60 + parseInt(m[2],10); 
+                                   let rest = line.slice(m[0].length); 
+                                   rest = rest.replace( /^[\\d\\s]*(?:(?:دقيقتان|دقيقة|دقائق|ثانيتان|ثانية|ثواني|ثوان)(?:\\s*و[\\d\\s]*(?:دقيقتان|دقيقة|دقائق|ثانيتان|ثانية|ثواني|ثوان))?)?\\s*/, '' ); 
+                                  return { t, text: rest.trim() }; }).filter(item => item && item.text);
+                           } 
                            // ================= SITE SETTINGS =================
+ 
+
                            window.SITE_SETTINGS = { 
                                                     siteName: ${JSON.stringify(siteName)},
                                                     siteTagline: ${JSON.stringify(tagline)},
@@ -231,7 +255,10 @@
   }
   };
                            // ================= LECTURE CONTENT =================
-                           window.LECTURE_CONTENT = window.LECTURE_CONTENT || {}; window.LECTURE_CONTENT[${JSON.stringify(lectureId)}] = { parts: [ ${partsCode} ] }; `; document.getElementById('output').value = code; alert('تم إنشاء الكود بنجاح ✓'); }
+                           window.LECTURE_CONTENT = window.LECTURE_CONTENT || {}; 
+                           window.LECTURE_CONTENT[${JSON.stringify(lectureId)}] = { parts: [ ${partsCode} ] }; `
+                                   ;
+                               document.getElementById('output').value = code; alert('تم إنشاء الكود بنجاح ✓'); }
                            // ======================================== // نسخ الكود // ======================================== 
                            async function copyCode() { const code = document.getElementById('output').value; if(!code) { alert('أنشئ الكود أولاً'); return; } try { await navigator.clipboard.writeText(code); alert('تم نسخ الكود بنجاح ✓'); } catch(e) { const output = document.getElementById('output'); output.select(); document.execCommand('copy'); alert('تم النسخ ✓'); } } 
                            // ======================================== // تنزيل الملف // ======================================== 
