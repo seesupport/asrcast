@@ -14,3 +14,6 @@
 [2026-12-14-كتاب-جسور](./2026-12-14-كتاب-جسور.html)
 
 [2026-12-16-Middle-east-wars-lotfy-zakarai](./2026-12-16-Middle-east-wars-lotfy-zakarai.html)
+
+
+[2026-12-17-سليم-عزوز-الثورة-gen-z](./2026-12-17-سليم-عزوز-الثورة-gen-z.html)
