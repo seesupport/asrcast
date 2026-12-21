@@ -20,7 +20,7 @@
                                                     siteTagline: "دروس ومحاضرات علمية",
                                                     lectures: [ 
                                                         { 
-                                                    id: "Price-Estate-podcast-360",
+                                                    id: "Estate-Price-podcast-360",
                                                     title: "سوق العقارات جزء من السوق أن العميل مش فاهم",
                                                     icon: "bi-person-badge-fill" } 
                            ], _channel: { url: "https://youtube.com/@الأئمة_الأعلام",
@@ -43,7 +43,7 @@
   };
                            // ================= LECTURE CONTENT =================
                            window.LECTURE_CONTENT = window.LECTURE_CONTENT || {}; 
-                           window.LECTURE_CONTENT["Price-Estate-podcast-360"] = { parts: [  { id: "part-1", title: "ايهاب مسلم - السوق العقاري- التعامل في الفلوس يطلع أسوء ما في النفوس- كيفية التسعير", video: "https://www.youtube.com/watch?v=Bn4_8ShsHWQ", summary: [
+                           window.LECTURE_CONTENT["Estate-Price-podcast-360"] = { parts: [  { id: "part-1", title: "ايهاب مسلم - السوق العقاري- التعامل في الفلوس يطلع أسوء ما في النفوس- كيفية التسعير", video: "https://www.youtube.com/watch?v=Bn4_8ShsHWQ", summary: [
     "الفرق بين اللي هيخرج من اللعبة واللي هيكسب فيها.",
     "في الحلقة دي من Podcast360 بنقعد مع د. إيهاب مسلم، استشاري الإدارة والتسويق العقاري، ونفتح كل الملفات من غير مجاملة.",
     "🎯 هتعرف في الحلقة:",
