@@ -23,3 +23,5 @@
 [2026-12-16-ali-ABO-AL-NILE-G20](./2026-12-16-ali-ABO-AL-NILE-G20.html)
 
 [2026-12-21-CFM-international-اقتصاد-الكوكب-برو](./2026-12-21-CFM-international-اقتصاد-الكوكب-برو.html)
+
+[Price-Estate-podcast-360](./Price-Estate-podcast-360.html)
