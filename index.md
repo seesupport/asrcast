@@ -21,3 +21,5 @@
 [2026-12-16-mal-show-عمر-الشنيطي](./2026-12-16-mal-show-عمر-الشنيطي.html)
 
 [2026-12-16-ali-ABO-AL-NILE-G20](./2026-12-16-ali-ABO-AL-NILE-G20.html)
+
+[2026-12-21-CFM-international-اقتصاد-الكوكب-برو](./2026-12-21-CFM-international-اقتصاد-الكوكب-برو.html)
